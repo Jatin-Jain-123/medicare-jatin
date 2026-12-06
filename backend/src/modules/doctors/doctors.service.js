@@ -3,7 +3,7 @@ import { prisma } from '../../lib/prisma.js';
 import { addDays, fromDbTime, todayStr, toDbDate } from '../../utils/date.js';
 import { ilike, paged, toSkipTake } from '../../utils/pagination.js';
 import { serializeDoctor } from '../../utils/serializers.js';
-import { buildSlotBoard, findNextSlot, indexBookings, worksOn } from '../../utils/slots.js';
+import { buildSlotBoard, findNextSlot, indexBookings, isPastSlot, worksOn } from '../../utils/slots.js';
 import { specializationsForSymptom } from './symptoms.js';
 
 const SLOT_HORIZON_DAYS = 14;
@@ -163,7 +163,9 @@ export async function getMonthAvailability(doctorId, month, { excludeAppointment
     else if (!worksOn(doctor.timings, date)) status = 'off';
     else {
       const board = buildSlotBoard(doctor.timings, date, bookings.get(`${doctorId}|${date}`) || new Set());
-      status = board.some((s) => s.status === 'available') ? 'available' : 'full';
+      if (board.some((s) => s.status === 'available')) status = 'available';
+      // No free slot: 'full' if something is still upcoming but booked, else every slot has already passed (today).
+      else status = board.some((s) => s.status === 'booked' && !isPastSlot(date, s.time)) ? 'full' : 'past';
     }
     days.push({ date, status });
   }
