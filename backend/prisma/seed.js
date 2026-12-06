@@ -1,5 +1,5 @@
 /**
- * MediCare seed — realistic demo data, generated relative to "today" so that
+ * MediCare seed - realistic demo data, generated relative to "today" so that
  * dashboards, today's queue and the 7-day charts always look alive.
  *
  *   npm run db:seed    (wipes all tables first, then inserts)
@@ -35,7 +35,7 @@ const DOCTORS = [
   { name: 'Dr. Kavya Shah', email: 'dr.shah@medicare.in', phone: '9876500005', specialization: 'General Physician', qualifications: 'MBBS, DNB (Family Medicine)', experienceYears: 7, fee: 500, timings: shift([0, 1, 2, 3, 4, 6], '09:00', '19:00'), bio: 'First point of care for fever, infections, diabetes and lifestyle conditions.' },
   { name: 'Dr. Rohit Das', email: 'dr.das@medicare.in', phone: '9876500006', specialization: 'Neurologist', qualifications: 'MBBS, MD, DM (Neurology)', experienceYears: 15, fee: 1000, timings: shift([1, 2, 3, 4, 5]), bio: 'Migraine, epilepsy, stroke follow-up and nerve disorders.' },
   { name: 'Dr. Rahul Verma', email: 'dr.verma@medicare.in', phone: '9876500007', specialization: 'Cardiologist', qualifications: 'MBBS, MD, DNB (Cardiology)', experienceYears: 8, fee: 750, timings: shift([1, 2, 3, 4, 5, 6]), bio: 'Echocardiography, heart failure clinic and cardiac risk assessment.' },
-  { name: 'Dr. Neha Kapoor', email: 'dr.kapoor@medicare.in', phone: '9876500008', specialization: 'Gynecologist', qualifications: 'MBBS, MS (Obstetrics & Gynaecology)', experienceYears: 13, fee: 850, timings: shift([1, 2, 3, 4, 5, 6]), bio: 'Pregnancy care, PCOS, menstrual disorders and women’s wellness.' },
+  { name: 'Dr. Neha Kapoor', email: 'dr.kapoor@medicare.in', phone: '9876500008', specialization: 'Gynecologist', qualifications: 'MBBS, MS (Obstetrics & Gynaecology)', experienceYears: 13, fee: 850, timings: shift([1, 2, 3, 4, 5, 6]), bio: "Pregnancy care, PCOS, menstrual disorders and women's wellness." },
   { name: 'Dr. Suresh Menon', email: 'dr.menon@medicare.in', phone: '9876500009', specialization: 'ENT Specialist', qualifications: 'MBBS, MS (ENT)', experienceYears: 10, fee: 650, timings: shift([0, 1, 3, 5, 6]), bio: 'Sinusitis, hearing loss, tonsillitis and voice disorders.' },
   { name: 'Dr. Farah Ali', email: 'dr.ali@medicare.in', phone: '9876500010', specialization: 'Psychiatrist', qualifications: 'MBBS, MD (Psychiatry)', experienceYears: 6, fee: 900, timings: shift([1, 2, 3, 4, 5], '11:00', '18:00'), bio: 'Anxiety, depression, sleep problems and stress management.' },
   { name: 'Dr. Pooja Desai', email: 'dr.desai@medicare.in', phone: '9876500011', specialization: 'Dermatologist', qualifications: 'MBBS, DDVL', experienceYears: 5, fee: 550, timings: shift([0, 2, 4, 6]), bio: 'Cosmetic dermatology, allergies and skin infections.' },
@@ -72,7 +72,7 @@ const MEDICINES = [
   { name: 'Vitamin D3 60000 IU', category: 'Supplement', price: 130, stock: 30, expiry: 560, manufacturer: 'Mankind', description: 'Weekly vitamin D supplement.' },
   { name: 'Calcium + D3', category: 'Supplement', price: 90, stock: 45, expiry: 610, manufacturer: 'Torrent', description: 'Bone health.' },
   { name: 'Losartan 50mg', category: 'Antihypertensive', price: 65, stock: 65, expiry: 590, manufacturer: 'Lupin', description: 'Hypertension, kidney protection.' },
-  { name: 'Ciprofloxacin 500mg', category: 'Antibiotic', price: 70, stock: 25, expiry: -10, manufacturer: 'Bayer', description: 'Expired batch — blocked from ordering (R8 demo).' },
+  { name: 'Ciprofloxacin 500mg', category: 'Antibiotic', price: 70, stock: 25, expiry: -10, manufacturer: 'Bayer', description: 'Expired batch - blocked from ordering (R8 demo).' },
   { name: 'Clopidogrel 75mg', category: 'Cardiac', price: 105, stock: 3, expiry: 480, manufacturer: 'Sanofi', description: 'Antiplatelet after heart events.' },
 ];
 
@@ -244,7 +244,7 @@ async function main() {
   await appt(11, 2, 0, 2, 'CONFIRMED', 'Diabetes follow-up', { exactDay: true });
   await appt(1, 3, 0, 5, 'CONFIRMED', 'Acne flare-up', { exactDay: true });
 
-  // Last 7 days (mixed statuses) — feeds the admin bar chart
+  // Last 7 days (mixed statuses) - feeds the admin bar chart
   const aaravGp = await appt(4, 1, -1, 2, 'COMPLETED', 'Throat infection');
   await appt(2, 5, -1, 0, 'COMPLETED', 'Vaccination (MMR booster)');
   await appt(3, 2, -2, 3, 'COMPLETED', 'Lower back pain');
@@ -334,7 +334,7 @@ async function main() {
     [med('Vitamin C'), '1 tab', 'Once daily', '10 days', 10],
     [med('Azithromycin'), '1 tab', 'Once daily', '3 days', 3],
   ]);
-  await rx(karanToday, 'Sinus tachycardia — rule out thyroid', 'Avoid caffeine. Get thyroid profile done.', [
+  await rx(karanToday, 'Sinus tachycardia - rule out thyroid', 'Avoid caffeine. Get thyroid profile done.', [
     [med('Losartan'), '1 tab', 'Once daily', '30 days', 30],
     [med('Calcium'), '1 tab', 'Once daily', '30 days', 30],
   ]);
@@ -385,10 +385,10 @@ async function main() {
   });
   await prisma.labBooking.update({ where: { id: priyaLipid.id }, data: { reportUrl: `/api/lab-bookings/${priyaLipid.id}/report` } });
   await labBooking(0, 'Complete Blood', -1, 'SAMPLE_COLLECTED');
-  const priyaHba1c = await labBooking(0, 'HbA1c', -20, 'REPORT_READY', { resultSummary: 'HbA1c 5.4% — normal.' });
+  const priyaHba1c = await labBooking(0, 'HbA1c', -20, 'REPORT_READY', { resultSummary: 'HbA1c 5.4% - normal.' });
   await prisma.labBooking.update({ where: { id: priyaHba1c.id }, data: { reportUrl: `/api/lab-bookings/${priyaHba1c.id}/report` } });
   await labBooking(1, 'Thyroid', 1, 'BOOKED');
-  const rohanVitD = await labBooking(2, 'Vitamin D', -3, 'REPORT_READY', { resultSummary: 'Vitamin D 18 ng/mL — insufficient.' });
+  const rohanVitD = await labBooking(2, 'Vitamin D', -3, 'REPORT_READY', { resultSummary: 'Vitamin D 18 ng/mL - insufficient.' });
   await prisma.labBooking.update({ where: { id: rohanVitD.id }, data: { reportUrl: `/api/lab-bookings/${rohanVitD.id}/report` } });
   await labBooking(3, 'Liver', 2, 'BOOKED');
   await labBooking(4, 'Thyroid', 0, 'BOOKED', { orderedByDoctorId: doctors[0].id, appointmentId: karanToday?.id ?? null });
