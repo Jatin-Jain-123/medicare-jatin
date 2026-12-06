@@ -50,3 +50,15 @@ export const hhmmOf = (minutes) =>
 
 /** First day of the month containing dateStr. */
 export const monthStart = (dateStr) => `${dateStr.slice(0, 7)}-01`;
+
+/** The UTC instant at which `dateStr` begins in the hospital timezone (for timestamp filters). */
+export function zonedDayStart(dateStr) {
+  const probe = new Date(`${dateStr}T12:00:00Z`);
+  const offset = new Intl.DateTimeFormat('en-US', { timeZone: TZ, timeZoneName: 'longOffset' })
+    .formatToParts(probe)
+    .find((p) => p.type === 'timeZoneName')
+    .value.replace('GMT', '');
+  return new Date(`${dateStr}T00:00:00${offset || 'Z'}`);
+}
+
+export const APP_TIMEZONE = TZ;

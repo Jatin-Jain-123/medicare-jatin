@@ -7,7 +7,6 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: medicare
-      TZ: Asia/Kolkata
     ports:
       - "5432:5432"
     volumes:
