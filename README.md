@@ -14,7 +14,7 @@ Every screen is backed by real REST APIs and a PostgreSQL database — no hard-c
 | Layer | Choice | Version |
 |---|---|---|
 | Frontend | **React** + Vite, React Router, Tailwind CSS, React Hook Form, Recharts, Axios, lucide-react, react-hot-toast | React 19.3 · Vite 8.4 · Router 7.18 · Tailwind 4.3 · Recharts 3.11 |
-| Backend | **Node.js + Express**, Prisma ORM, Zod validation, JWT (jsonwebtoken), bcryptjs, helmet, express-rate-limit, PDFKit | Node ≥ 22 (built on 24) · Express 5.3 · Prisma 6.19 · Zod 4.6 |
+| Backend | **Node.js + Express**, Prisma ORM, Zod validation, JWT (jsonwebtoken), bcryptjs, helmet, express-rate-limit, PDFKit | Node ≥ 22.9 (built on 24) · Express 5.3 · Prisma 6.19 · Zod 4.6 |
 | Database | **PostgreSQL** (Docker image `postgres:16-alpine`) | PostgreSQL 16 (works on 15+) |
 | Tooling | Docker Compose, Postman collection, end-to-end API test script | |
 
@@ -37,17 +37,35 @@ Pick the matching **role** on the login screen (or click a demo account to auto-
 
 ## Setup (≈10 minutes)
 
-**Prerequisites:** Node.js 22+ and Docker Desktop (or a local PostgreSQL 15+).
+**Prerequisites:** Node.js **22.9 or newer** (`node -v`) and Docker Desktop **running** (or a local PostgreSQL 15+). No other installs; nothing is deployed, everything runs on localhost.
+Run the commands below in a terminal (macOS/Linux/Git Bash shown; Windows differences are noted).
+
+**1) Clone and start PostgreSQL** — localhost:5432, user/password `postgres`/`postgres`, db `medicare`
 
 ```bash
 git clone https://github.com/Jatin-Jain-123/medicare-jatin.git
 cd medicare-jatin
-
-# 1) Database — PostgreSQL on localhost:5432 (user/password: postgres/postgres, db: medicare)
-docker compose up -d
+docker compose up -d --wait      # --wait returns once the DB is healthy
 ```
 
-**2) Restore the database dump** — `database/medicare_dump.sql` (schema + data), pick one:
+**2) Install the backend**
+
+```bash
+cd backend
+cp .env.example .env             # Windows CMD/PowerShell: copy .env.example .env
+npm install                      # also generates the Prisma client
+```
+
+**3) Load the data — pick one**
+
+*A. Fresh demo data (recommended)* — dates are generated around **today**, so the doctor's queue, the booking calendar and the 7-day charts are populated:
+
+```bash
+npx prisma migrate deploy        # create tables + constraints
+npm run db:seed                  # demo users, doctors, medicines, appointments…
+```
+
+*B. Restore the submitted dump* `database/medicare_dump.sql` (schema + data, run from the repo root):
 
 ```bash
 # macOS / Linux / Git Bash
@@ -62,24 +80,23 @@ createdb -U postgres medicare
 psql -U postgres -d medicare -f database/medicare_dump.sql
 ```
 
-*Alternative to the dump:* `cd backend && npm install && npx prisma migrate deploy && npm run db:seed`.
+> The dump was taken on **6 Dec 2026**, so its "today" appointments carry that date. After restoring it, run `npm run db:seed` in `backend/` if you want the data moved to the current date.
 
-**3) Backend API** — http://localhost:4000/api
+**4) Start the API** — http://localhost:4000/api (check http://localhost:4000/api/health → `"db":"up"`)
 
 ```bash
-cd backend
-cp .env.example .env        # Windows: copy .env.example .env
-npm install                 # also generates the Prisma client
-npm run dev                 # check: http://localhost:4000/api/health
+npm run dev                      # inside backend/
 ```
 
-**4) Frontend** — http://localhost:5173 (new terminal)
+**5) Start the web app in a second terminal** — open **http://localhost:5173**
 
 ```bash
-cd frontend
+cd medicare-jatin/frontend
 npm install
 npm run dev
 ```
+
+Log in with a [demo account](#demo-logins). On the login screen, select the matching role or click a demo account to auto-fill it.
 
 The Vite dev server proxies `/api` to `localhost:4000`, so no frontend `.env` is needed. To point at another API, copy `frontend/.env.example` to `.env` and set `VITE_API_URL`.
 
@@ -97,7 +114,17 @@ The Vite dev server proxies `/api` to `localhost:4000`, so no frontend `.env` is
 | `npm run db:reset` | Drop → re-apply migrations → seed |
 | `npm run test:api` | 32 end-to-end checks of every business rule against the running API (run right after `db:seed`) |
 
-> The dump was generated on **6 Dec 2026**, so its "today" appointments are dated then. After restoring on a later date, run `npm run db:seed` to regenerate the demo data around the current date.
+**Troubleshooting**
+
+| Symptom | Fix |
+|---|---|
+| `bad option: --env-file-if-exists` | Node is older than 22.9. Install the current Node LTS. |
+| `docker compose` fails with "port 5432 is already allocated" | A local PostgreSQL is already using 5432. Stop it, or change the mapping in `docker-compose.yml` to `"5433:5432"` and the port in `DATABASE_URL` in `backend/.env` to `5433`. |
+| `failed to connect to the docker API` | Docker Desktop isn't running. Start it and repeat step 1. |
+| Port 4000 or 5173 is in use | Change `PORT` in `backend/.env` (and the proxy target in `frontend/vite.config.js`), or stop the other process. Vite picks the next free port on its own. |
+| Login says "Invalid email or password" | Data isn't loaded. Run step 3. |
+| Login says "This account is not a … account" | Select the correct role on the login screen. |
+| Today's queue / calendar looks empty | You restored the dump on a later date. Run `npm run db:seed` in `backend/`. |
 
 ---
 
