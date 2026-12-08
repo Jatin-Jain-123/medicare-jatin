@@ -3,6 +3,8 @@
 A working multi-role hospital & pharmacy web app: **patients** search doctors and book live slots, **doctors** run their daily queue and write digital prescriptions, **pharmacists** manage medicine stock and fulfil orders, and **admins** see the whole hospital on a live dashboard.
 Every screen is backed by real REST APIs and a PostgreSQL database — no hard-coded data.
 
+▶ **Demo video:** [Watch the walkthrough on Google Drive](https://drive.google.com/file/d/1mpr10bCU4t3f38bEkYWCpgLKwCmqGpnz/view?usp=sharing)
+
 > **Core flow (all live):** Priya searches *Cardiologist* → books Dr. Rao's 11:00 slot (double-booking impossible) → Dr. Rao marks the visit *Complete* and writes a prescription → Priya orders the medicines (stock drops) → the admin dashboard counts update.
 
 ![Admin dashboard](docs/screenshots/18-admin-dashboard.png)
@@ -246,4 +248,4 @@ medicare-jatin/
 
 ## Demo video
 
-▶ **Working video:** _add link here (Drive / YouTube unlisted / Loom — anyone with the link)_
+▶ **Working video (voice-over walkthrough):** [Watch on Google Drive](https://drive.google.com/file/d/1mpr10bCU4t3f38bEkYWCpgLKwCmqGpnz/view?usp=sharing)
